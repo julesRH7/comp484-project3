@@ -11,7 +11,7 @@ let savedScores = JSON.parse(localStorage.getItem("typingScores")) || [];
 //empty array if no scores have been recorded yet. Otherwise array of saved scores in localStorage
 
 let paragraphs = ["The quick brown fox jumps over the lazy dog.", "My girl wove six dozen plaid jackets before she quit.", "Pack my box with five-dozen liquor jugs.", "How quickly daft jumping zebras vex!", "Zelda quickly wove eight nubby flax jumpers."];
-//the 5 random paragraphs to choose from. All pangrams
+//the 5 random paragraphs to choose from. To be able to have multiple paragraphs but keep the scoring between paragraphs fair, all paragraphs are pangrams of similar length (very few repeating characters if any)
 
 let errors=0;
 //for error counter
