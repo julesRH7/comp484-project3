@@ -89,6 +89,7 @@ function displayScores(){
                 listItem.style.color = "#D3AF37";
                 listItem.style.fontWeight = "bold";
                 listItem.style.animation = "goldPulse 2s ease-in-out infinite"
+                
                 //add glow effect to first place that pulsates based on defined CSS goldPulse
             }
             else if(index == 1){
@@ -111,7 +112,7 @@ function spellCheck(){
     let typedText = testArea.value;
     //typed text
     let originText = originTextElem.innerHTML;
-    //currrent paragraph
+    //current paragraph
     let originTextMatch = originText.substring(0, typedText.length);
     if(typedText==originTextMatch){
         testWrapper.style.borderColor = "blue";
@@ -179,6 +180,16 @@ function reset(){
         localStorage.setItem("typingScores", JSON.stringify(savedScores));
         //save the new array
         displayScores();
+        if(finalScore == savedScores[0]){
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: {
+                y: 0.6
+                }
+            });
+        }
+        //if final score is best score, trigger confetti animation using library imported in html
     }
 
 // Event listeners for keyboard input and the reset button:
