@@ -111,24 +111,22 @@ function displayScores(){
 function spellCheck(){
     let typedText = testArea.value;
     //typed text
-    let originText = originTextElem.innerHTML;
+    let originText = originTextElem.textContent;
     //current paragraph
-    let originTextMatch = originText.substring(0, typedText.length);
-    if(typedText==originTextMatch){
-        testWrapper.style.borderColor = "blue";
-    }
-    else{
-        testWrapper.style.borderColor = "red";
-    }
-    //compare text and show appropriate border, but only for length of the text typed so far (substring in originTextMatch)
-    if(typedText==originText && !testCompleted){
+    if (testCompleted) return;
+    if (typedText === originText) {
         testWrapper.style.borderColor = "green";
         clearInterval(interval);
         testCompleted = true;
         saveScore();
-    }
     //if all typed text matches original paragraph, change border to finished green, stop timer, set flag so multiple scores can't be saved by one test, and save the score
-}
+    }else if (originText.startsWith(typedText)){
+        testWrapper.style.borderColor = "blue";
+    }else {
+        testWrapper.style.borderColor = "red";
+    }
+    //compare text and show appropriate border, but only for length of the text typed so far (substring in originTextMatch)
+}    
 function countErrors(event){
     const cursorPos = testArea.selectionStart;
     const expectedCharacter = originTextElem.textContent[cursorPos];
